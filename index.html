@@ -1,0 +1,1448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Electrostatics — JEE Master Guide</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:opsz,wght@8..60,300;8..60,400;8..60,600&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.min.js"></script>
+<style>
+  :root {
+    --bg: #0a0c10;
+    --surface: #111318;
+    --surface2: #1a1e27;
+    --border: #252a36;
+    --accent: #f0a500;
+    --accent2: #e05c5c;
+    --accent3: #5cb8e4;
+    --accent4: #7dd67a;
+    --text: #e8eaf0;
+    --muted: #8892a4;
+    --heading: #f5f7ff;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Source Serif 4', Georgia, serif;
+    font-size: 17px;
+    line-height: 1.8;
+    min-height: 100vh;
+  }
+
+  /* HERO */
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    overflow: hidden;
+    padding: 60px 20px;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 80% 60% at 50% 40%, #1a2540 0%, transparent 70%),
+                radial-gradient(ellipse 40% 40% at 80% 20%, #2a1510 0%, transparent 60%),
+                radial-gradient(ellipse 30% 30% at 20% 80%, #102030 0%, transparent 60%);
+  }
+  .field-lines {
+    position: absolute; inset: 0; pointer-events: none; opacity: 0.15;
+  }
+  .hero-badge {
+    position: relative;
+    background: linear-gradient(135deg, #f0a500 0%, #e05c5c 100%);
+    color: #000;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    padding: 6px 18px;
+    border-radius: 2px;
+    margin-bottom: 32px;
+  }
+  .hero h1 {
+    position: relative;
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(52px, 10vw, 110px);
+    font-weight: 900;
+    line-height: 0.9;
+    letter-spacing: -3px;
+    color: var(--heading);
+    margin-bottom: 10px;
+  }
+  .hero h1 span {
+    display: block;
+    background: linear-gradient(135deg, #f0a500 0%, #ffdd88 50%, #e05c5c 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .hero-sub {
+    position: relative;
+    font-family: 'Source Serif 4', serif;
+    font-size: clamp(15px, 2vw, 19px);
+    color: var(--muted);
+    margin-top: 24px;
+    max-width: 600px;
+    font-style: italic;
+  }
+  .hero-tags {
+    position: relative;
+    display: flex; flex-wrap: wrap; gap: 10px;
+    justify-content: center;
+    margin-top: 36px;
+  }
+  .tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    padding: 5px 14px;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    color: var(--muted);
+    background: var(--surface);
+  }
+  .tag.hot { border-color: #f0a500; color: #f0a500; }
+
+  /* NAV */
+  .toc {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(10,12,16,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 24px;
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+  .toc-inner {
+    display: flex; gap: 0; max-width: 1100px; margin: 0 auto;
+  }
+  .toc a {
+    display: inline-block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--muted);
+    padding: 14px 16px;
+    text-decoration: none;
+    border-bottom: 2px solid transparent;
+    transition: all 0.2s;
+  }
+  .toc a:hover { color: var(--accent); border-color: var(--accent); }
+
+  /* LAYOUT */
+  .container { max-width: 900px; margin: 0 auto; padding: 0 24px; }
+
+  /* CHAPTER HEADER */
+  .chapter-header {
+    padding: 80px 0 40px;
+    border-top: 1px solid var(--border);
+  }
+  .chapter-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 16px;
+  }
+  .chapter-header h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(36px, 6vw, 60px);
+    font-weight: 900;
+    line-height: 1.05;
+    color: var(--heading);
+    letter-spacing: -1px;
+  }
+  .chapter-header p {
+    margin-top: 16px;
+    color: var(--muted);
+    font-size: 16px;
+    max-width: 650px;
+    font-style: italic;
+  }
+
+  /* SECTIONS */
+  .section { padding: 48px 0 24px; }
+  .section h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--heading);
+    margin-bottom: 20px;
+    padding-bottom: 12px;
+    border-bottom: 2px solid var(--border);
+    display: flex; align-items: center; gap: 12px;
+  }
+  .section h3 .num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    background: var(--accent);
+    color: #000;
+    padding: 2px 8px;
+    border-radius: 3px;
+    font-weight: 600;
+  }
+  .section h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--accent3);
+    margin: 28px 0 12px;
+  }
+  .section h5 {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--accent);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin: 22px 0 8px;
+  }
+  .section p { margin-bottom: 14px; }
+
+  /* BOXES */
+  .law-box {
+    margin: 28px 0;
+    border-left: 4px solid var(--accent);
+    background: var(--surface);
+    padding: 24px 28px;
+    border-radius: 0 8px 8px 0;
+    position: relative;
+    overflow: hidden;
+  }
+  .law-box::before {
+    content: '';
+    position: absolute; top: 0; right: 0; bottom: 0; width: 60%;
+    background: linear-gradient(90deg, transparent, rgba(240,165,0,0.03));
+  }
+  .law-box .law-title {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 12px;
+  }
+  .law-box p { color: var(--text); margin-bottom: 8px; }
+
+  .derivation-box {
+    margin: 28px 0;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-top: 3px solid var(--accent3);
+    border-radius: 0 0 8px 8px;
+    padding: 28px;
+  }
+  .derivation-box .drv-title {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px; font-weight: 600;
+    letter-spacing: 3px; text-transform: uppercase;
+    color: var(--accent3); margin-bottom: 18px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .derivation-box .step {
+    display: flex; gap: 16px; margin-bottom: 16px; align-items: flex-start;
+  }
+  .derivation-box .step-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px; font-weight: 600;
+    background: var(--accent3); color: #000;
+    border-radius: 50%; width: 22px; height: 22px;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0; margin-top: 2px;
+  }
+  .derivation-box .step p { margin: 0; }
+
+  .formula-box {
+    margin: 20px 0;
+    background: #050810;
+    border: 1px solid #2a3050;
+    border-radius: 8px;
+    padding: 22px 28px;
+    text-align: center;
+    font-size: 18px;
+  }
+  .formula-box .flabel {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px; letter-spacing: 2px;
+    text-transform: uppercase; color: var(--muted);
+    margin-bottom: 10px;
+  }
+
+  .problem-box {
+    margin: 28px 0;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--accent2);
+    border-radius: 0 8px 8px 0;
+    overflow: hidden;
+  }
+  .problem-header {
+    background: rgba(224,92,92,0.1);
+    padding: 12px 24px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px; font-weight: 600;
+    letter-spacing: 2px; text-transform: uppercase;
+    color: var(--accent2);
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .prob-tag {
+    background: var(--accent2);
+    color: #fff; font-size: 9px;
+    padding: 2px 8px; border-radius: 10px;
+  }
+  .problem-body { padding: 20px 24px; }
+  .problem-body .q { font-weight: 600; color: var(--heading); margin-bottom: 16px; }
+  .solution-toggle {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px; font-weight: 600;
+    color: var(--accent2); cursor: pointer;
+    background: none; border: 1px solid var(--accent2);
+    padding: 6px 16px; border-radius: 4px;
+    margin-top: 10px; letter-spacing: 1px;
+    text-transform: uppercase;
+    transition: all 0.2s;
+  }
+  .solution-toggle:hover { background: var(--accent2); color: #fff; }
+  .solution { display: none; margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--border); }
+  .solution.open { display: block; }
+
+  .note-box {
+    margin: 20px 0;
+    background: rgba(93,184,228,0.06);
+    border: 1px solid rgba(93,184,228,0.2);
+    border-radius: 8px;
+    padding: 18px 24px;
+  }
+  .note-box .note-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px; letter-spacing: 2px;
+    text-transform: uppercase; color: var(--accent3);
+    margin-bottom: 8px;
+    display: flex; align-items: center; gap: 6px;
+  }
+
+  .jee-box {
+    margin: 28px 0;
+    background: linear-gradient(135deg, rgba(240,165,0,0.06) 0%, rgba(224,92,92,0.06) 100%);
+    border: 1px solid rgba(240,165,0,0.2);
+    border-radius: 8px;
+    padding: 22px 28px;
+  }
+  .jee-box .jee-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px; letter-spacing: 3px;
+    text-transform: uppercase; color: var(--accent);
+    margin-bottom: 12px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .jee-box ul { padding-left: 0; list-style: none; }
+  .jee-box ul li { padding: 4px 0; padding-left: 20px; position: relative; }
+  .jee-box ul li::before { content: '→'; position: absolute; left: 0; color: var(--accent); }
+
+  /* TABLE */
+  .data-table {
+    width: 100%; border-collapse: collapse; margin: 20px 0;
+    font-size: 14px;
+  }
+  .data-table th {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px; letter-spacing: 1px; text-transform: uppercase;
+    background: var(--surface2); color: var(--accent);
+    padding: 10px 16px; text-align: left; border: 1px solid var(--border);
+  }
+  .data-table td {
+    padding: 10px 16px; border: 1px solid var(--border);
+    background: var(--surface); vertical-align: top;
+  }
+  .data-table tr:hover td { background: var(--surface2); }
+
+  /* DIVIDER */
+  .divider {
+    margin: 60px 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--border), transparent);
+  }
+
+  /* CHAPTER DIVIDER */
+  .chapter-divider {
+    margin: 80px 0 0;
+    padding: 40px 0;
+    text-align: center;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    background: var(--surface);
+  }
+  .chapter-divider span {
+    font-family: 'Playfair Display', serif;
+    font-size: 60px; color: var(--border);
+  }
+
+  /* FORMULA SHEET */
+  .formula-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 16px; margin: 24px 0;
+  }
+  .formula-card {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 8px; padding: 18px;
+  }
+  .formula-card .fc-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px; letter-spacing: 1px;
+    text-transform: uppercase; color: var(--muted);
+    margin-bottom: 10px;
+  }
+  .formula-card .fc-formula { text-align: center; font-size: 16px; }
+
+  /* FOOTER */
+  footer {
+    margin-top: 100px;
+    padding: 40px 24px;
+    border-top: 1px solid var(--border);
+    text-align: center;
+    color: var(--muted);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 1px;
+  }
+
+  /* SCROLLBAR */
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+
+  @media (max-width: 600px) {
+    .formula-grid { grid-template-columns: 1fr; }
+    .derivation-box .step { flex-direction: column; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <svg class="field-lines" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid slice">
+    <defs>
+      <radialGradient id="cg1" cx="35%" cy="50%">
+        <stop offset="0%" stop-color="#f0a500" stop-opacity="0.4"/>
+        <stop offset="100%" stop-color="transparent"/>
+      </radialGradient>
+      <radialGradient id="cg2" cx="65%" cy="50%">
+        <stop offset="0%" stop-color="#e05c5c" stop-opacity="0.4"/>
+        <stop offset="100%" stop-color="transparent"/>
+      </radialGradient>
+    </defs>
+    <!-- field lines from + to - -->
+    <g stroke="#f0a500" stroke-width="0.8" fill="none" opacity="0.6">
+      <path d="M 300 350 Q 500 200 700 350"/>
+      <path d="M 300 350 Q 500 250 700 350"/>
+      <path d="M 300 350 Q 500 300 700 350"/>
+      <path d="M 300 350 Q 500 350 700 350"/>
+      <path d="M 300 350 Q 500 400 700 350"/>
+      <path d="M 300 350 Q 500 450 700 350"/>
+      <path d="M 300 350 Q 500 500 700 350"/>
+      <path d="M 300 350 Q 200 200 700 150"/>
+      <path d="M 300 350 Q 200 500 700 550"/>
+    </g>
+    <circle cx="300" cy="350" r="18" fill="#f0a500" opacity="0.5"/>
+    <text x="300" y="356" text-anchor="middle" fill="#000" font-size="16" font-weight="bold" opacity="0.8">+</text>
+    <circle cx="700" cy="350" r="18" fill="#e05c5c" opacity="0.5"/>
+    <text x="700" y="356" text-anchor="middle" fill="#fff" font-size="16" font-weight="bold" opacity="0.8">−</text>
+  </svg>
+  <div class="hero-badge">NCERT Class 12 · Chapters 1 & 2</div>
+  <h1>Electro<span>statics</span></h1>
+  <p class="hero-sub">A complete, in-depth treatment — from Coulomb's Law to Capacitors — crafted for JEE Advanced</p>
+  <div class="hero-tags">
+    <span class="tag hot">⚡ JEE Advanced Ready</span>
+    <span class="tag">All Derivations</span>
+    <span class="tag">Solved Problems</span>
+    <span class="tag">Electric Field</span>
+    <span class="tag">Gauss's Law</span>
+    <span class="tag">Potential</span>
+    <span class="tag">Capacitors</span>
+  </div>
+</section>
+
+<!-- NAV -->
+<nav class="toc">
+  <div class="toc-inner">
+    <a href="#ch1">Ch.1 — Charges & Fields</a>
+    <a href="#coulomb">Coulomb's Law</a>
+    <a href="#efield">Electric Field</a>
+    <a href="#gauss">Gauss's Law</a>
+    <a href="#ch2">Ch.2 — Potential</a>
+    <a href="#potential">Potential</a>
+    <a href="#conductors">Conductors</a>
+    <a href="#capacitors">Capacitors</a>
+    <a href="#formulasheet">Formula Sheet</a>
+    <a href="#problems">JEE Problems</a>
+  </div>
+</nav>
+
+<!-- ═══════════════ CHAPTER 1 ═══════════════ -->
+<div id="ch1">
+<div class="container">
+  <div class="chapter-header">
+    <div class="chapter-label">Chapter 01</div>
+    <h2>Electric Charges<br>& Fields</h2>
+    <p>The foundational chapter — from quantisation of charge to Gauss's Law and field lines of complex distributions.</p>
+  </div>
+
+  <!-- 1.1 Electric Charge -->
+  <div class="section" id="charge">
+    <h3><span class="num">1.1</span> Electric Charge — Nature & Properties</h3>
+
+    <p>Electric charge is an intrinsic property of matter. Two kinds exist — <strong>positive</strong> (proton, +e) and <strong>negative</strong> (electron, −e). Like charges repel; unlike attract.</p>
+
+    <h4>Fundamental Properties</h4>
+
+    <h5>1. Quantisation of Charge</h5>
+    <div class="law-box">
+      <div class="law-title">Quantisation Law</div>
+      <p>Every observable charge \(q\) is an integer multiple of the elementary charge \(e\):</p>
+    </div>
+    <div class="formula-box">
+      <div class="flabel">Quantisation</div>
+      \[ q = ne, \quad n \in \mathbb{Z}, \quad e = 1.6 \times 10^{-19}\ \text{C} \]
+    </div>
+    <p>This means charge comes in discrete packets. You cannot have \(0.5e\) of charge (quarks carry fractional charge but are never found free — confinement). For JEE, always treat charge as quantised.</p>
+
+    <h5>2. Conservation of Charge</h5>
+    <div class="law-box">
+      <div class="law-title">Conservation Law</div>
+      <p>The total electric charge of an isolated system is conserved. Charge can neither be created nor destroyed — only transferred. In pair production: \(\gamma \to e^+ + e^-\) — net charge remains zero.</p>
+    </div>
+
+    <h5>3. Additivity of Charge</h5>
+    <p>Total charge of a system = algebraic sum of individual charges. \(Q = q_1 + q_2 + q_3 + \cdots\)</p>
+
+    <h5>4. Charge is Invariant</h5>
+    <p>Unlike mass, charge does not change with velocity (Lorentz invariant). A moving charge still has the same magnitude as at rest.</p>
+
+    <h4>Methods of Charging</h4>
+    <table class="data-table">
+      <tr><th>Method</th><th>Mechanism</th><th>Charge Transfer</th></tr>
+      <tr><td>Friction</td><td>Surface contact, electron transfer</td><td>Opposite charges appear on both bodies</td></tr>
+      <tr><td>Conduction</td><td>Physical contact with charged body</td><td>Same sign charge appears on both</td></tr>
+      <tr><td>Induction</td><td>Bringing charged body near (no contact)</td><td>Opposite sign on near side, same sign on far side; net charge = 0 if isolated</td></tr>
+    </table>
+
+    <div class="note-box">
+      <div class="note-label">⚑ JEE Trick</div>
+      In induction, if the body is earthed while the inducing charge is present, and then earth is disconnected before removing the inducing charge, the body acquires a charge opposite to the inducing charge.
+    </div>
+  </div>
+
+  <!-- 1.2 Coulomb's Law -->
+  <div class="section" id="coulomb">
+    <h3><span class="num">1.2</span> Coulomb's Law</h3>
+
+    <div class="law-box">
+      <div class="law-title">Coulomb's Law (1785)</div>
+      <p>The electrostatic force between two point charges \(q_1\) and \(q_2\) separated by distance \(r\) in vacuum is:</p>
+    </div>
+    <div class="formula-box">
+      <div class="flabel">Coulomb Force</div>
+      \[ \vec{F} = k \frac{q_1 q_2}{r^2} \hat{r}_{12} = \frac{1}{4\pi\varepsilon_0} \frac{q_1 q_2}{r^2} \hat{r}_{12} \]
+    </div>
+
+    <p>where \(k = 9\times10^9\ \text{N m}^2\text{C}^{-2}\), \(\varepsilon_0 = 8.854 \times 10^{-12}\ \text{C}^2\text{N}^{-1}\text{m}^{-2}\), and \(\hat{r}_{12}\) is the unit vector from \(q_1\) to \(q_2\).</p>
+
+    <h4>In a Medium</h4>
+    <div class="formula-box">
+      <div class="flabel">In medium of dielectric constant K</div>
+      \[ F_{med} = \frac{1}{4\pi\varepsilon_0 K} \frac{q_1 q_2}{r^2} = \frac{F_{vacuum}}{K} \]
+    </div>
+    <p>Dielectric constant \(K = \varepsilon_r \geq 1\). For water, \(K \approx 80\), so force is reduced 80×.</p>
+
+    <h4>Vector Form & Superposition</h4>
+    <div class="law-box">
+      <div class="law-title">Principle of Superposition</div>
+      <p>The total force on a charge \(q_0\) due to a system of charges \(q_1, q_2, \dots, q_n\) is the vector sum of individual forces:</p>
+    </div>
+    <div class="formula-box">
+      <div class="flabel">Superposition</div>
+      \[ \vec{F}_{total} = \sum_{i=1}^{n} \vec{F}_{i0} = \frac{q_0}{4\pi\varepsilon_0} \sum_{i=1}^{n} \frac{q_i}{r_i^2} \hat{r}_i \]
+    </div>
+
+    <div class="derivation-box">
+      <div class="drv-title">📐 Derivation — Force between two charges in vector form</div>
+      <div class="step">
+        <div class="step-num">1</div>
+        <p>Place \(q_1\) at origin \(\vec{r}_1 = \vec{0}\), \(q_2\) at \(\vec{r}_2\). Separation vector: \(\vec{r}_{12} = \vec{r}_2 - \vec{r}_1\), \(|\vec{r}_{12}| = r\).</p>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <p>Unit vector: \(\hat{r}_{12} = \dfrac{\vec{r}_{12}}{r}\). Force on \(q_2\) due to \(q_1\): \(\vec{F}_{12} = \dfrac{kq_1 q_2}{r^2}\hat{r}_{12}\)</p>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <p>By Newton's third law: \(\vec{F}_{21} = -\vec{F}_{12}\). Both forces are equal, opposite, and along the line joining the charges — confirming central force nature.</p>
+      </div>
+    </div>
+
+    <!-- PROBLEM 1 -->
+    <div class="problem-box">
+      <div class="problem-header">
+        <span>Problem 1 — Coulomb's Law</span>
+        <span class="prob-tag">JEE LEVEL</span>
+      </div>
+      <div class="problem-body">
+        <div class="q">Three charges \(q_1 = +4\ \mu\text{C}\), \(q_2 = -4\ \mu\text{C}\), \(q_3 = +4\ \mu\text{C}\) are placed at vertices of an equilateral triangle of side \(a = 20\ \text{cm}\). Find the net force on \(q_3\).</div>
+        <button class="solution-toggle" onclick="this.nextElementSibling.classList.toggle('open'); this.textContent = this.nextElementSibling.classList.contains('open') ? 'Hide Solution' : 'Show Solution'">Show Solution</button>
+        <div class="solution">
+          <p><strong>Step 1:</strong> Force magnitude between any two charges: \(F = k\dfrac{q^2}{a^2} = 9\times10^9 \times \dfrac{(4\times10^{-6})^2}{(0.2)^2} = 9\times10^9 \times \dfrac{16\times10^{-12}}{0.04} = 3.6\ \text{N}\)</p>
+          <p><strong>Step 2:</strong> \(F_{13}\): \(q_1(+)\) and \(q_3(+)\) → repulsive, directed away from \(q_1\), at 60° to base.</p>
+          <p>\(F_{23}\): \(q_2(-)\) and \(q_3(+)\) → attractive, directed toward \(q_2\), also at 60° to base but mirrored.</p>
+          <p><strong>Step 3:</strong> By symmetry, x-components cancel. Both y-components add (both point away from \(q_1q_2\) midpoint):
+          \[F_{net} = 2F\cos30° = 2 \times 3.6 \times \frac{\sqrt{3}}{2} = 3.6\sqrt{3} \approx 6.24\ \text{N}\]</p>
+          <p><strong>Direction:</strong> Along the perpendicular bisector of \(q_1q_2\), pointing away from \(q_1q_2\).</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 1.3 Electric Field -->
+  <div class="section" id="efield">
+    <h3><span class="num">1.3</span> Electric Field</h3>
+
+    <div class="law-box">
+      <div class="law-title">Definition</div>
+      <p>The electric field \(\vec{E}\) at a point is the force per unit <em>positive test charge</em> placed at that point:</p>
+    </div>
+    <div class="formula-box">
+      <div class="flabel">Electric Field</div>
+      \[ \vec{E} = \lim_{q_0 \to 0} \frac{\vec{F}}{q_0} \quad [\text{SI unit: N/C or V/m}] \]
+    </div>
+
+    <p>Due to a point charge \(Q\) at distance \(r\):</p>
+    <div class="formula-box">
+      <div class="flabel">Point charge field</div>
+      \[ \vec{E} = \frac{kQ}{r^2}\hat{r} = \frac{Q}{4\pi\varepsilon_0 r^2}\hat{r} \]
+    </div>
+
+    <h4>Electric Field Lines</h4>
+    <ul style="padding-left:24px; margin-bottom:16px;">
+      <li>Originate from +ve, terminate at −ve charge (or at ∞)</li>
+      <li>Tangent at any point gives direction of \(\vec{E}\)</li>
+      <li>Number of lines ∝ magnitude of charge</li>
+      <li>Lines never cross (unique \(\vec{E}\) at each point)</li>
+      <li>Lines are closer where field is stronger</li>
+      <li>No closed loops (conservative field)</li>
+    </ul>
+
+    <h4>Field due to Common Charge Distributions</h4>
+
+    <h5>Electric Dipole — Axial Point (End-on)</h5>
+    <div class="derivation-box">
+      <div class="drv-title">📐 Derivation — Axial Field of a Dipole</div>
+      <div class="step">
+        <div class="step-num">1</div>
+        <p>Dipole: charges \(+q\) at \((+a,0)\) and \(-q\) at \((-a,0)\). Dipole moment: \(\vec{p} = 2qa\hat{x}\).</p>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <p>At axial point \(P\) at distance \(r\) from center (\(r \gg a\)):
+        \[E_{+q} = \frac{kq}{(r-a)^2},\ E_{-q} = \frac{kq}{(r+a)^2}\]
+        Both along \(+x\) (net) since \(E_{+q} > E_{-q}\).</p>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <p>\[E_{axial} = kq\left[\frac{1}{(r-a)^2} - \frac{1}{(r+a)^2}\right] = kq\cdot\frac{4ar}{(r^2-a^2)^2}\]</p>
+      </div>
+      <div class="step">
+        <div class="step-num">4</div>
+        <p>For \(r \gg a\): \((r^2-a^2)^2 \approx r^4\), so:
+        \[\boxed{E_{axial} = \frac{2kp}{r^3} = \frac{p}{2\pi\varepsilon_0 r^3}}\]
+        Direction: along \(\vec{p}\) (from −q to +q).</p>
+      </div>
+    </div>
+
+    <h5>Electric Dipole — Equatorial Point (Broad-side on)</h5>
+    <div class="derivation-box">
+      <div class="drv-title">📐 Derivation — Equatorial Field of a Dipole</div>
+      <div class="step">
+        <div class="step-num">1</div>
+        <p>Point \(P\) on perpendicular bisector at distance \(r\). Distance from each charge: \(d = \sqrt{r^2+a^2}\).</p>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <p>Fields due to +q and −q have equal magnitude: \(E' = \dfrac{kq}{r^2+a^2}\). Perpendicular components cancel; horizontal components add:
+        \[E_{eq} = 2E'\cos\theta = \frac{2kq}{r^2+a^2}\cdot\frac{a}{\sqrt{r^2+a^2}} = \frac{kp}{(r^2+a^2)^{3/2}}\]</p>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <p>For \(r \gg a\):
+        \[\boxed{E_{eq} = \frac{kp}{r^3}}\]
+        Direction: antiparallel to \(\vec{p}\) (from +q to −q).</p>
+      </div>
+    </div>
+
+    <div class="note-box">
+      <div class="note-label">⚡ Key Comparison</div>
+      At same distance r: \(E_{axial} = 2E_{eq}\). The axial field is always double the equatorial field.
+    </div>
+
+    <h5>Dipole in External Field</h5>
+    <div class="formula-box">
+      <div class="flabel">Torque & Potential Energy</div>
+      \[ \vec{\tau} = \vec{p} \times \vec{E},\quad |\tau| = pE\sin\theta \]
+      \[ U = -\vec{p}\cdot\vec{E} = -pE\cos\theta \]
+    </div>
+    <p>Equilibrium: \(\theta=0\) (stable), \(\theta=\pi\) (unstable).</p>
+
+    <h4>Continuous Charge Distributions</h4>
+    <table class="data-table">
+      <tr><th>Distribution</th><th>Element</th><th>Field Element</th></tr>
+      <tr><td>Linear (λ, C/m)</td><td>\(dq = \lambda\, dl\)</td><td>\(d\vec{E} = \dfrac{k\lambda\,dl}{r^2}\hat{r}\)</td></tr>
+      <tr><td>Surface (σ, C/m²)</td><td>\(dq = \sigma\, dA\)</td><td>\(d\vec{E} = \dfrac{k\sigma\,dA}{r^2}\hat{r}\)</td></tr>
+      <tr><td>Volume (ρ, C/m³)</td><td>\(dq = \rho\, dV\)</td><td>\(d\vec{E} = \dfrac{k\rho\,dV}{r^2}\hat{r}\)</td></tr>
+    </table>
+
+    <h5>Important Result: Infinite Line Charge</h5>
+    <div class="derivation-box">
+      <div class="drv-title">📐 Derivation — Field due to ∞ Line Charge</div>
+      <div class="step">
+        <div class="step-num">1</div>
+        <p>Line charge density \(\lambda\), point P at perpendicular distance \(r\). Consider element \(dx\) at distance \(x\) from foot of perpendicular. Distance from element to P: \(\ell = \sqrt{r^2+x^2}\).</p>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <p>By symmetry, axial components cancel. Perpendicular (radial) components add:
+        \[dE_\perp = \frac{k\lambda\,dx}{r^2+x^2}\cdot\frac{r}{\sqrt{r^2+x^2}} = \frac{k\lambda r\,dx}{(r^2+x^2)^{3/2}}\]</p>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <p>Integrate from \(-\infty\) to \(+\infty\): using \(\int_{-\infty}^{\infty}\dfrac{dx}{(r^2+x^2)^{3/2}} = \dfrac{2}{r^2}\):
+        \[\boxed{E = \frac{\lambda}{2\pi\varepsilon_0 r} = \frac{2k\lambda}{r}}\]</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 1.4 Electric Flux -->
+  <div class="section">
+    <h3><span class="num">1.4</span> Electric Flux</h3>
+    <div class="formula-box">
+      <div class="flabel">Electric Flux</div>
+      \[ \Phi_E = \int_S \vec{E} \cdot d\vec{A} = \int_S E\cos\theta\, dA \quad [\text{Unit: N m}^2\text{C}^{-1}\text{ or V m}] \]
+    </div>
+    <p>Flux through a closed surface counts net field lines emerging. Outward flux is positive, inward is negative.</p>
+  </div>
+
+  <!-- 1.5 Gauss's Law -->
+  <div class="section" id="gauss">
+    <h3><span class="num">1.5</span> Gauss's Law — The Masterkey</h3>
+
+    <div class="law-box">
+      <div class="law-title">Gauss's Law</div>
+      <p>The total electric flux through any closed surface (Gaussian surface) is equal to the net charge enclosed divided by \(\varepsilon_0\):</p>
+    </div>
+    <div class="formula-box">
+      <div class="flabel">Gauss's Law</div>
+      \[ \oint_S \vec{E}\cdot d\vec{A} = \frac{Q_{enc}}{\varepsilon_0} \]
+    </div>
+
+    <div class="note-box">
+      <div class="note-label">⚑ Strategy for Gauss's Law</div>
+      Choose a Gaussian surface where (a) \(\vec{E}\) is constant in magnitude and (b) \(\vec{E} \parallel d\vec{A}\) or \(\vec{E} \perp d\vec{A}\) over each part of the surface. This lets you pull \(E\) outside the integral.
+    </div>
+
+    <h4>Applications of Gauss's Law</h4>
+
+    <h5>1. Uniformly Charged Sphere (Solid, volume charge ρ)</h5>
+    <div class="derivation-box">
+      <div class="drv-title">📐 Inside & Outside a Solid Sphere of Charge</div>
+      <div class="step">
+        <div class="step-num">1</div>
+        <p><strong>Outside (r > R):</strong> Spherical Gaussian surface of radius r. By symmetry, \(E\) is radial and uniform on surface. \(Q_{enc} = \frac{4}{3}\pi R^3\rho = Q\)
+        \[E\cdot 4\pi r^2 = \frac{Q}{\varepsilon_0} \implies \boxed{E = \frac{Q}{4\pi\varepsilon_0 r^2}} \quad (r > R)\]
+        Behaves like a point charge.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <p><strong>Inside (r < R):</strong> \(Q_{enc} = \rho \cdot \frac{4}{3}\pi r^3 = Q\cdot\frac{r^3}{R^3}\)
+        \[E\cdot 4\pi r^2 = \frac{Q r^3}{\varepsilon_0 R^3} \implies \boxed{E = \frac{Qr}{4\pi\varepsilon_0 R^3}} \quad (r < R)\]
+        \(E \propto r\) inside — linear increase!</p>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <p>Maximum field at surface \(r = R\): \(E_{max} = \dfrac{Q}{4\pi\varepsilon_0 R^2} = \dfrac{\sigma}{\varepsilon_0}\) (where σ = surface charge density).</p>
+      </div>
+    </div>
+
+    <h5>2. Infinite Plane Sheet of Charge (σ C/m²)</h5>
+    <div class="derivation-box">
+      <div class="drv-title">📐 Infinite Plane Sheet</div>
+      <div class="step">
+        <div class="step-num">1</div>
+        <p>Choose Gaussian surface: a cylinder (pillbox) with cross-section area A, with flat faces on either side of the sheet. The curved surface has \(\vec{E} \perp d\vec{A}\), so no contribution.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <p>\(Q_{enc} = \sigma A\). Flux through both flat faces = \(2EA\).
+        \[2EA = \frac{\sigma A}{\varepsilon_0} \implies \boxed{E = \frac{\sigma}{2\varepsilon_0}}\]
+        Field is uniform and perpendicular to sheet, independent of distance!</p>
+      </div>
+    </div>
+
+    <h5>3. Two Parallel Infinite Plates (Capacitor-like)</h5>
+    <div class="formula-box">
+      <div class="flabel">Between plates (opposite charges +σ, −σ)</div>
+      \[ E_{between} = \frac{\sigma}{\varepsilon_0} \quad \text{(fields add)} \]
+      \[ E_{outside} = 0 \quad \text{(fields cancel)} \]
+    </div>
+
+    <h5>4. Spherical Shell (Surface charge Q)</h5>
+    <div class="formula-box">
+      <div class="flabel">Spherical shell</div>
+      \[ E = \frac{Q}{4\pi\varepsilon_0 r^2}\ (r > R); \quad E = 0\ (r < R) \]
+    </div>
+    <p>Field inside a spherical shell is <strong>zero</strong> — this is the basis of electrostatic shielding.</p>
+
+    <!-- PROBLEM 2 -->
+    <div class="problem-box">
+      <div class="problem-header">
+        <span>Problem 2 — Gauss's Law</span>
+        <span class="prob-tag">JEE ADV LEVEL</span>
+      </div>
+      <div class="problem-body">
+        <div class="q">A solid non-conducting sphere of radius R has a volume charge density \(\rho = \rho_0 r/R\) (where r is distance from center). Find the electric field at r < R and r > R.</div>
+        <button class="solution-toggle" onclick="this.nextElementSibling.classList.toggle('open'); this.textContent = this.nextElementSibling.classList.contains('open') ? 'Hide Solution' : 'Show Solution'">Show Solution</button>
+        <div class="solution">
+          <p><strong>Total charge Q:</strong> \(Q = \int_0^R \rho\cdot 4\pi r^2 dr = \int_0^R \frac{\rho_0 r}{R}\cdot 4\pi r^2 dr = \frac{4\pi\rho_0}{R}\cdot\frac{R^4}{4} = \pi\rho_0 R^3\)</p>
+          <p><strong>For r > R:</strong> \(Q_{enc} = Q = \pi\rho_0 R^3\)
+          \[E = \frac{Q}{4\pi\varepsilon_0 r^2} = \frac{\pi\rho_0 R^3}{4\pi\varepsilon_0 r^2} = \frac{\rho_0 R^3}{4\varepsilon_0 r^2}\]</p>
+          <p><strong>For r < R:</strong> \(Q_{enc} = \int_0^r \frac{\rho_0 r'}{R}\cdot 4\pi r'^2 dr' = \frac{4\pi\rho_0}{R}\cdot\frac{r^4}{4} = \frac{\pi\rho_0 r^4}{R}\)
+          \[E\cdot 4\pi r^2 = \frac{\pi\rho_0 r^4}{\varepsilon_0 R} \implies \boxed{E = \frac{\rho_0 r^2}{4\varepsilon_0 R}}\]</p>
+          <p>Note: \(E \propto r^2\) inside (instead of \(r\) for uniform charge).</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="jee-box">
+      <div class="jee-label">🎯 JEE Must-Knows — Chapter 1</div>
+      <ul>
+        <li>Coulomb constant \(k = 9\times10^9\) N m² C⁻². Memorise this!</li>
+        <li>Dipole: axial field \(= 2kp/r^3\); equatorial \(= kp/r^3\). Axial is always 2× equatorial.</li>
+        <li>Field inside a conductor = 0; charge resides on surface only.</li>
+        <li>Gauss's law is always true, but useful only with high symmetry.</li>
+        <li>For non-uniform charge distributions, always integrate to find \(Q_{enc}\).</li>
+        <li>Electric field is discontinuous across a surface charge by \(\sigma/\varepsilon_0\).</li>
+      </ul>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- CHAPTER DIVIDER -->
+<div class="chapter-divider">
+  <div class="container">
+    <div style="font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:4px;color:var(--muted);margin-bottom:16px;">END OF CHAPTER 1 · BEGINNING OF CHAPTER 2</div>
+    <div style="font-family:'Playfair Display',serif;font-size:28px;color:var(--heading);">Electrostatic Potential & Capacitance</div>
+  </div>
+</div>
+
+<!-- ═══════════════ CHAPTER 2 ═══════════════ -->
+<div id="ch2">
+<div class="container">
+  <div class="chapter-header">
+    <div class="chapter-label">Chapter 02</div>
+    <h2>Electrostatic Potential<br>& Capacitance</h2>
+    <p>From the energy landscape of charges to the engineering marvel of capacitors — energy storage, dielectrics, and everything in between.</p>
+  </div>
+
+  <!-- 2.1 Potential -->
+  <div class="section" id="potential">
+    <h3><span class="num">2.1</span> Electrostatic Potential</h3>
+
+    <div class="law-box">
+      <div class="law-title">Definition</div>
+      <p>The electric potential \(V\) at a point is the work done per unit positive charge in bringing a test charge from infinity to that point, without acceleration:</p>
+    </div>
+    <div class="formula-box">
+      <div class="flabel">Electric Potential</div>
+      \[ V = \frac{W_{\infty \to P}}{q_0} = -\int_{\infty}^{P} \vec{E}\cdot d\vec{l} \quad [\text{Unit: Volt = J/C}] \]
+    </div>
+
+    <h5>Potential Due to a Point Charge</h5>
+    <div class="derivation-box">
+      <div class="drv-title">📐 Derivation — Potential of Point Charge</div>
+      <div class="step">
+        <div class="step-num">1</div>
+        <p>Work done in moving \(dq_0\) from \(r\) to \(r+dr\) against field: \(dW = -F\,dr = -\dfrac{kQq_0}{r^2}dr\)</p>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <p>Total work from \(\infty\) to \(r\): \(W = -\int_\infty^r \frac{kQq_0}{r'^2}dr' = kQq_0\left[\frac{1}{r'}\right]_\infty^r = \frac{kQq_0}{r}\)</p>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <p>\[V = \frac{W}{q_0} = \boxed{\frac{kQ}{r} = \frac{Q}{4\pi\varepsilon_0 r}}\]</p>
+      </div>
+    </div>
+
+    <h5>Superposition of Potential</h5>
+    <div class="formula-box">
+      <div class="flabel">Multiple charges (scalar sum!)</div>
+      \[ V = \sum_i \frac{kq_i}{r_i} \]
+    </div>
+    <p>Unlike electric field, potential is a scalar — superposition is algebraic, not vector addition. This makes problems much easier!</p>
+
+    <h4>Potential Due to a Dipole</h4>
+    <div class="derivation-box">
+      <div class="drv-title">📐 Dipole Potential at General Point</div>
+      <div class="step">
+        <div class="step-num">1</div>
+        <p>Point P at distance r from center, at angle θ with dipole axis. Distances from ±q: \(r_+ \approx r - a\cos\theta\), \(r_- \approx r + a\cos\theta\) (for r ≫ a).</p>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <p>\[V = k\left(\frac{q}{r_+} + \frac{-q}{r_-}\right) = kq\left(\frac{1}{r-a\cos\theta} - \frac{1}{r+a\cos\theta}\right)\]</p>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <p>\[= kq\cdot\frac{2a\cos\theta}{r^2-a^2\cos^2\theta} \approx \frac{k\cdot 2qa\cos\theta}{r^2} = \boxed{\frac{kp\cos\theta}{r^2}}\]</p>
+      </div>
+      <div class="step">
+        <div class="step-num">4</div>
+        <p>Check: Axial (θ=0): \(V = kp/r^2\). Equatorial (θ=90°): \(V = 0\). ✓</p>
+      </div>
+    </div>
+
+    <h4>Relation Between E and V</h4>
+    <div class="formula-box">
+      <div class="flabel">E-V Relation (crucial!)</div>
+      \[ \vec{E} = -\nabla V = -\left(\frac{\partial V}{\partial x}\hat{x} + \frac{\partial V}{\partial y}\hat{y} + \frac{\partial V}{\partial z}\hat{z}\right) \]
+      \[ \text{In 1D: }\ E = -\frac{dV}{dr} \]
+    </div>
+    <p>The electric field points in the direction of <em>decreasing potential</em>. Equipotential surfaces are perpendicular to field lines.</p>
+
+    <div class="note-box">
+      <div class="note-label">⚡ Equipotential Surfaces</div>
+      No work is done in moving a charge along an equipotential surface. Field lines are always ⊥ to equipotential surfaces. For a point charge: spheres. For uniform field: planes. For dipole: complex curves.
+    </div>
+
+    <h4>Potential Energy</h4>
+    <h5>Two-Charge System</h5>
+    <div class="formula-box">
+      <div class="flabel">PE of system of two charges</div>
+      \[ U = \frac{kq_1 q_2}{r_{12}} \]
+    </div>
+
+    <h5>Multi-Charge System</h5>
+    <div class="formula-box">
+      <div class="flabel">PE of n-charge system</div>
+      \[ U = \frac{1}{2}\sum_{i}\sum_{j \neq i} \frac{kq_i q_j}{r_{ij}} = \sum_{\text{pairs}} \frac{kq_i q_j}{r_{ij}} \]
+    </div>
+
+    <h5>Dipole in External Field</h5>
+    <div class="formula-box">
+      <div class="flabel">PE of dipole in uniform field</div>
+      \[ U = -\vec{p}\cdot\vec{E} = -pE\cos\theta \]
+    </div>
+
+    <!-- PROBLEM 3 -->
+    <div class="problem-box">
+      <div class="problem-header">
+        <span>Problem 3 — Potential & Energy</span>
+        <span class="prob-tag">JEE MAINS</span>
+      </div>
+      <div class="problem-body">
+        <div class="q">Four equal charges \(q = 1\ \mu\text{C}\) are placed at the corners of a square of side \(a = 1\ \text{m}\). Find (a) the potential at center, (b) the total electrostatic potential energy of the system.</div>
+        <button class="solution-toggle" onclick="this.nextElementSibling.classList.toggle('open'); this.textContent = this.nextElementSibling.classList.contains('open') ? 'Hide Solution' : 'Show Solution'">Show Solution</button>
+        <div class="solution">
+          <p><strong>(a) Potential at center:</strong> Distance from each corner to center = \(\dfrac{a\sqrt{2}}{2} = \dfrac{\sqrt{2}}{2}\ \text{m}\)</p>
+          <p>\(V_{center} = 4 \times \dfrac{kq}{a/\sqrt{2}} = 4 \times \dfrac{9\times10^9 \times 10^{-6}}{\sqrt{2}/2} = 4 \times 9000\sqrt{2} \approx 50,912\ \text{V}\)</p>
+          <p>Exact: \(V = \dfrac{4kq\sqrt{2}}{a} = \dfrac{4 \times 9\times10^9 \times 10^{-6} \times \sqrt{2}}{1} = 36\sqrt{2}\times10^3 \approx 50.9\ \text{kV}\)</p>
+          <p><strong>(b) Total PE:</strong> Count pairs: 4 sides (length a) + 2 diagonals (length a√2).
+          \[U = 4\cdot\frac{kq^2}{a} + 2\cdot\frac{kq^2}{a\sqrt{2}} = \frac{kq^2}{a}\left(4 + \sqrt{2}\right)\]
+          \[= \frac{9\times10^9 \times (10^{-6})^2}{1}(4+\sqrt{2}) = 9\times10^{-3}(4+\sqrt{2}) \approx 48.7\ \text{mJ}\]</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- PROBLEM 4 -->
+    <div class="problem-box">
+      <div class="problem-header">
+        <span>Problem 4 — E from V</span>
+        <span class="prob-tag">JEE ADV</span>
+      </div>
+      <div class="problem-body">
+        <div class="q">The potential in a region is given by \(V = 3x^2y + 4y^2 - 2yz\). Find the electric field \(\vec{E}\) at point (1, 2, -1).</div>
+        <button class="solution-toggle" onclick="this.nextElementSibling.classList.toggle('open'); this.textContent = this.nextElementSibling.classList.contains('open') ? 'Hide Solution' : 'Show Solution'">Show Solution</button>
+        <div class="solution">
+          <p>\(E_x = -\dfrac{\partial V}{\partial x} = -6xy\) → at (1,2,-1): \(E_x = -12\ \text{V/m}\)</p>
+          <p>\(E_y = -\dfrac{\partial V}{\partial y} = -(3x^2 + 8y - 2z)\) → at (1,2,-1): \(E_y = -(3+16+2) = -21\ \text{V/m}\)</p>
+          <p>\(E_z = -\dfrac{\partial V}{\partial z} = -(-2y) = 2y\) → at (1,2,-1): \(E_z = 4\ \text{V/m}\)</p>
+          <p>\[\vec{E} = -12\hat{x} - 21\hat{y} + 4\hat{z}\ \text{V/m}\]
+          \[|\vec{E}| = \sqrt{144+441+16} = \sqrt{601} \approx 24.5\ \text{V/m}\]</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2.2 Conductors -->
+  <div class="section" id="conductors">
+    <h3><span class="num">2.2</span> Conductors in Electrostatic Equilibrium</h3>
+
+    <h4>Properties of Conductors</h4>
+    <div class="law-box">
+      <div class="law-title">Five Key Properties</div>
+      <p><strong>1.</strong> \(\vec{E} = 0\) inside a conductor in static equilibrium.</p>
+      <p><strong>2.</strong> Any excess charge resides entirely on the surface.</p>
+      <p><strong>3.</strong> \(\vec{E}\) just outside a conductor surface: \(E = \sigma/\varepsilon_0\), perpendicular to surface.</p>
+      <p><strong>4.</strong> The entire conductor is an equipotential body.</p>
+      <p><strong>5.</strong> Charge density is highest at sharp points/corners (lightning rod principle).</p>
+    </div>
+
+    <h4>Electrostatic Shielding</h4>
+    <p>The interior of a hollow conductor is completely shielded from external electric fields. Even if external field changes, interior remains field-free. This is the principle behind Faraday cages.</p>
+
+    <h4>Cavity in a Conductor</h4>
+    <div class="note-box">
+      <div class="note-label">⚑ Important</div>
+      If a charge +Q is placed inside a cavity in a conductor, induced charge −Q appears on inner surface and +Q on outer surface. The field inside the conductor material is still zero, but inside the cavity it's non-zero.
+    </div>
+
+    <h5>Field at Surface of Conductor (Derivation)</h5>
+    <div class="derivation-box">
+      <div class="drv-title">📐 E = σ/ε₀ at Conductor Surface</div>
+      <div class="step">
+        <div class="step-num">1</div>
+        <p>Choose a small Gaussian pillbox straddling the surface. Area element A. Inside conductor: \(E_{in} = 0\). Outside: \(E_{out}\) normal to surface.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <p>Flux: \(\Phi = E_{out}\cdot A + 0 = \dfrac{\sigma A}{\varepsilon_0}\)
+        \[\boxed{E_{out} = \frac{\sigma}{\varepsilon_0}}\]
+        Note: This is \(2\times\) the field of an isolated plane sheet (\(\sigma/2\varepsilon_0\)) because the conductor maintains \(E=0\) inside by redistribution.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2.3 Capacitance -->
+  <div class="section" id="capacitors">
+    <h3><span class="num">2.3</span> Capacitance & Capacitors</h3>
+
+    <div class="law-box">
+      <div class="law-title">Definition</div>
+      <p>Capacitance is the ability of a conductor/system to store charge per unit potential:</p>
+    </div>
+    <div class="formula-box">
+      <div class="flabel">Capacitance</div>
+      \[ C = \frac{Q}{V} \quad [\text{Unit: Farad = C/V}] \]
+    </div>
+
+    <h4>Parallel Plate Capacitor</h4>
+    <div class="derivation-box">
+      <div class="drv-title">📐 Derivation — Capacitance of Parallel Plate Capacitor</div>
+      <div class="step">
+        <div class="step-num">1</div>
+        <p>Two plates of area A, separated by d. Surface charge density σ = Q/A. From Gauss's law for opposite plates: \(E = \sigma/\varepsilon_0\) between plates, 0 outside.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <p>Potential difference: \(V = E\cdot d = \dfrac{\sigma d}{\varepsilon_0} = \dfrac{Qd}{\varepsilon_0 A}\)</p>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <p>\[\boxed{C = \frac{Q}{V} = \frac{\varepsilon_0 A}{d}}\]
+        Increasing A or decreasing d increases capacitance.</p>
+      </div>
+    </div>
+
+    <h4>Spherical Capacitor</h4>
+    <div class="derivation-box">
+      <div class="drv-title">📐 Spherical Capacitor (inner radius a, outer radius b)</div>
+      <div class="step">
+        <div class="step-num">1</div>
+        <p>Inner sphere: charge +Q. Field between spheres (a < r < b): \(E = kQ/r^2\).</p>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <p>\[V = -\int_b^a E\,dr = kQ\int_a^b \frac{dr}{r^2} = kQ\left(\frac{1}{a} - \frac{1}{b}\right)\]</p>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <p>\[\boxed{C = \frac{Q}{V} = \frac{4\pi\varepsilon_0 ab}{b-a}}\]
+        If b → ∞: \(C = 4\pi\varepsilon_0 a\) (isolated sphere).</p>
+      </div>
+    </div>
+
+    <h4>Cylindrical Capacitor</h4>
+    <div class="formula-box">
+      <div class="flabel">Coaxial cylinders (radii a, b; length L)</div>
+      \[ C = \frac{2\pi\varepsilon_0 L}{\ln(b/a)} \]
+    </div>
+
+    <h4>Combinations of Capacitors</h4>
+    <h5>Series Combination</h5>
+    <div class="formula-box">
+      <div class="flabel">Series — Same charge Q on each</div>
+      \[ \frac{1}{C_{eq}} = \frac{1}{C_1} + \frac{1}{C_2} + \frac{1}{C_3} + \cdots \]
+      \[ V_{total} = V_1 + V_2 + V_3, \quad Q_1 = Q_2 = Q_3 = Q \]
+    </div>
+
+    <h5>Parallel Combination</h5>
+    <div class="formula-box">
+      <div class="flabel">Parallel — Same voltage V across each</div>
+      \[ C_{eq} = C_1 + C_2 + C_3 + \cdots \]
+      \[ Q_{total} = Q_1 + Q_2 + Q_3, \quad V_1 = V_2 = V_3 = V \]
+    </div>
+
+    <!-- PROBLEM 5 -->
+    <div class="problem-box">
+      <div class="problem-header">
+        <span>Problem 5 — Capacitor Network</span>
+        <span class="prob-tag">JEE ADV LEVEL</span>
+      </div>
+      <div class="problem-body">
+        <div class="q">Three capacitors \(C_1 = 2\ \mu\text{F}\), \(C_2 = 3\ \mu\text{F}\), \(C_3 = 6\ \mu\text{F}\) are connected in series across 12 V. Find: (a) equivalent capacitance, (b) charge on each, (c) voltage across \(C_2\).</div>
+        <button class="solution-toggle" onclick="this.nextElementSibling.classList.toggle('open'); this.textContent = this.nextElementSibling.classList.contains('open') ? 'Hide Solution' : 'Show Solution'">Show Solution</button>
+        <div class="solution">
+          <p><strong>(a)</strong> \(\dfrac{1}{C_{eq}} = \dfrac{1}{2} + \dfrac{1}{3} + \dfrac{1}{6} = \dfrac{3+2+1}{6} = 1\) → \(C_{eq} = 1\ \mu\text{F}\)</p>
+          <p><strong>(b)</strong> In series, same charge: \(Q = C_{eq} \cdot V = 1\times10^{-6} \times 12 = 12\ \mu\text{C}\)</p>
+          <p><strong>(c)</strong> \(V_2 = Q/C_2 = 12\times10^{-6}/(3\times10^{-6}) = 4\ \text{V}\)</p>
+          <p>Check: \(V_1 = 6\ \text{V}\), \(V_2 = 4\ \text{V}\), \(V_3 = 2\ \text{V}\) → Sum = 12 V ✓</p>
+        </div>
+      </div>
+    </div>
+
+    <h4>Energy Stored in a Capacitor</h4>
+    <div class="derivation-box">
+      <div class="drv-title">📐 Derivation — Energy in Capacitor</div>
+      <div class="step">
+        <div class="step-num">1</div>
+        <p>When charge q is already on capacitor, potential = q/C. Work to add dq more: \(dW = \dfrac{q}{C}dq\)</p>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <p>Total work from 0 to Q: \(U = \int_0^Q \frac{q}{C}dq = \frac{Q^2}{2C}\)</p>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <p>Using \(Q = CV\):
+        \[\boxed{U = \frac{Q^2}{2C} = \frac{1}{2}CV^2 = \frac{QV}{2}}\]</p>
+      </div>
+    </div>
+
+    <h5>Energy Density</h5>
+    <div class="formula-box">
+      <div class="flabel">Energy per unit volume of E-field</div>
+      \[ u = \frac{U}{A\cdot d} = \frac{\frac{1}{2}\frac{\varepsilon_0 A}{d}V^2}{Ad} = \frac{1}{2}\varepsilon_0 E^2 \]
+    </div>
+    <p>This result is universal — valid for any electric field, not just inside a capacitor.</p>
+
+    <h4>Dielectrics in Capacitors</h4>
+    <div class="law-box">
+      <div class="law-title">Effect of Dielectric</div>
+      <p>Inserting a dielectric (dielectric constant K) between plates:</p>
+    </div>
+    <div class="formula-box">
+      <div class="flabel">Capacitance with dielectric</div>
+      \[ C = K \cdot C_0 = \frac{K\varepsilon_0 A}{d} = \frac{\varepsilon A}{d} \quad (\varepsilon = K\varepsilon_0) \]
+    </div>
+
+    <h5>What happens physically?</h5>
+    <p>The dielectric is polarised — bound surface charges appear, creating an opposing field \(E_{induced}\). The net field is reduced: \(E_{net} = E_0/K\). So for the same charge Q, the voltage is lower, meaning capacitance is higher.</p>
+
+    <h5>Inserting Dielectric — Two Cases for JEE</h5>
+    <table class="data-table">
+      <tr><th>Condition</th><th>Q</th><th>V</th><th>E</th><th>C</th><th>U</th></tr>
+      <tr><td><strong>Isolated (disconnected)</strong><br>Q = const</td><td>Same</td><td>V₀/K</td><td>E₀/K</td><td>KC₀</td><td>U₀/K (decreases)</td></tr>
+      <tr><td><strong>Connected to battery</strong><br>V = const</td><td>KQ₀</td><td>Same</td><td>Same</td><td>KC₀</td><td>KU₀ (increases)</td></tr>
+    </table>
+
+    <div class="note-box">
+      <div class="note-label">⚡ Why U decreases when isolated?</div>
+      When dielectric is inserted with charge fixed, the molecules do work against the electric force, reducing field energy. When connected to battery, battery does extra work; U increases as more charge flows in.
+    </div>
+
+    <h5>Partially Filled Capacitor</h5>
+    <div class="derivation-box">
+      <div class="drv-title">📐 Slab of dielectric (thickness t) in gap d</div>
+      <div class="step">
+        <div class="step-num">1</div>
+        <p>Think of it as two capacitors in series: air gap (d−t) and dielectric (t).</p>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <p>\[\frac{1}{C} = \frac{d-t}{\varepsilon_0 A} + \frac{t}{K\varepsilon_0 A} = \frac{1}{\varepsilon_0 A}\left(d - t + \frac{t}{K}\right)\]</p>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <p>\[\boxed{C = \frac{\varepsilon_0 A}{d - t + t/K} = \frac{\varepsilon_0 A}{d - t(1-1/K)}}\]
+        If K→∞ (conductor slab): \(C = \dfrac{\varepsilon_0 A}{d-t}\) — effectively reduces gap!</p>
+      </div>
+    </div>
+
+    <!-- PROBLEM 6 -->
+    <div class="problem-box">
+      <div class="problem-header">
+        <span>Problem 6 — Energy & Dielectric</span>
+        <span class="prob-tag">JEE ADV</span>
+      </div>
+      <div class="problem-body">
+        <div class="q">A 4 μF capacitor is charged to 100 V and disconnected. A dielectric slab of K = 4 is then inserted. Find the new voltage, energy before and after, and explain the energy difference.</div>
+        <button class="solution-toggle" onclick="this.nextElementSibling.classList.toggle('open'); this.textContent = this.nextElementSibling.classList.contains('open') ? 'Hide Solution' : 'Show Solution'">Show Solution</button>
+        <div class="solution">
+          <p><strong>Initial:</strong> \(Q = 4\times10^{-6}\times100 = 400\ \mu\text{C}\), \(U_i = \frac{1}{2}\times4\times10^{-6}\times100^2 = 20\ \text{mJ}\)</p>
+          <p><strong>After insertion (Q = const):</strong> \(C' = KC = 4\times4 = 16\ \mu\text{F}\)</p>
+          <p>\(V' = Q/C' = 400/16 = 25\ \text{V}\) (voltage drops to V₀/K ✓)</p>
+          <p>\(U_f = \frac{Q^2}{2C'} = \frac{(400\times10^{-6})^2}{2\times16\times10^{-6}} = \frac{16\times10^{-8}}{32\times10^{-6}} = 5\ \text{mJ}\)</p>
+          <p><strong>Energy difference:</strong> \(\Delta U = 20 - 5 = 15\ \text{mJ}\)</p>
+          <p><strong>Explanation:</strong> The "lost" energy goes into polarising the dielectric and appears as heat or work done by the electric force in pulling the dielectric slab in.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- PROBLEM 7 -->
+    <div class="problem-box">
+      <div class="problem-header">
+        <span>Problem 7 — Van de Graaff / Advanced</span>
+        <span class="prob-tag">JEE ADV CONCEPT</span>
+      </div>
+      <div class="problem-body">
+        <div class="q">A solid conducting sphere of radius R₁ is placed concentrically inside a spherical shell of inner radius R₂ and outer radius R₃. The inner sphere has charge Q. Find the surface charge densities on all surfaces.</div>
+        <button class="solution-toggle" onclick="this.nextElementSibling.classList.toggle('open'); this.textContent = this.nextElementSibling.classList.contains('open') ? 'Hide Solution' : 'Show Solution'">Show Solution</button>
+        <div class="solution">
+          <p><strong>Inner sphere surface (r = R₁):</strong> Charge Q is on inner sphere. \(\sigma_1 = Q/(4\pi R_1^2)\)</p>
+          <p><strong>Inner surface of shell (r = R₂):</strong> By Gauss's law, field inside conductor = 0, so Gaussian surface inside the shell material encloses zero net charge. Hence charge −Q is induced on inner surface. \(\sigma_2 = -Q/(4\pi R_2^2)\)</p>
+          <p><strong>Outer surface of shell (r = R₃):</strong> Shell was uncharged, so inner surface has −Q, outer must have +Q. \(\sigma_3 = +Q/(4\pi R_3^2)\)</p>
+          <p><strong>Check:</strong> Field inside shell material: charges on inner and outer surface exactly cancel the contribution from inner sphere. ✓</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FORMULA SHEET -->
+  <div class="section" id="formulasheet">
+    <h3><span class="num">★</span> Complete Formula Sheet</h3>
+    <div class="formula-grid">
+      <div class="formula-card">
+        <div class="fc-label">Coulomb Force</div>
+        <div class="fc-formula">\(F = \dfrac{kq_1q_2}{r^2}\)</div>
+      </div>
+      <div class="formula-card">
+        <div class="fc-label">Point Charge Field</div>
+        <div class="fc-formula">\(E = \dfrac{kQ}{r^2}\)</div>
+      </div>
+      <div class="formula-card">
+        <div class="fc-label">Dipole Axial Field</div>
+        <div class="fc-formula">\(E_{ax} = \dfrac{2kp}{r^3}\)</div>
+      </div>
+      <div class="formula-card">
+        <div class="fc-label">Dipole Equatorial Field</div>
+        <div class="fc-formula">\(E_{eq} = \dfrac{kp}{r^3}\)</div>
+      </div>
+      <div class="formula-card">
+        <div class="fc-label">Dipole Potential</div>
+        <div class="fc-formula">\(V = \dfrac{kp\cos\theta}{r^2}\)</div>
+      </div>
+      <div class="formula-card">
+        <div class="fc-label">∞ Line Charge</div>
+        <div class="fc-formula">\(E = \dfrac{\lambda}{2\pi\varepsilon_0 r}\)</div>
+      </div>
+      <div class="formula-card">
+        <div class="fc-label">∞ Plane Sheet</div>
+        <div class="fc-formula">\(E = \dfrac{\sigma}{2\varepsilon_0}\)</div>
+      </div>
+      <div class="formula-card">
+        <div class="fc-label">Conductor Surface</div>
+        <div class="fc-formula">\(E = \dfrac{\sigma}{\varepsilon_0}\)</div>
+      </div>
+      <div class="formula-card">
+        <div class="fc-label">Solid Sphere (outside)</div>
+        <div class="fc-formula">\(E = \dfrac{Q}{4\pi\varepsilon_0 r^2}\)</div>
+      </div>
+      <div class="formula-card">
+        <div class="fc-label">Solid Sphere (inside)</div>
+        <div class="fc-formula">\(E = \dfrac{Qr}{4\pi\varepsilon_0 R^3}\)</div>
+      </div>
+      <div class="formula-card">
+        <div class="fc-label">Point Charge Potential</div>
+        <div class="fc-formula">\(V = \dfrac{kQ}{r}\)</div>
+      </div>
+      <div class="formula-card">
+        <div class="fc-label">E from V</div>
+        <div class="fc-formula">\(\vec{E} = -\nabla V\)</div>
+      </div>
+      <div class="formula-card">
+        <div class="fc-label">Dipole Torque</div>
+        <div class="fc-formula">\(\tau = pE\sin\theta\)</div>
+      </div>
+      <div class="formula-card">
+        <div class="fc-label">Dipole PE in Field</div>
+        <div class="fc-formula">\(U = -pE\cos\theta\)</div>
+      </div>
+      <div class="formula-card">
+        <div class="fc-label">Parallel Plate C</div>
+        <div class="fc-formula">\(C = \dfrac{\varepsilon_0 A}{d}\)</div>
+      </div>
+      <div class="formula-card">
+        <div class="fc-label">Spherical C</div>
+        <div class="fc-formula">\(C = \dfrac{4\pi\varepsilon_0 ab}{b-a}\)</div>
+      </div>
+      <div class="formula-card">
+        <div class="fc-label">Series Capacitors</div>
+        <div class="fc-formula">\(\dfrac{1}{C} = \sum\dfrac{1}{C_i}\)</div>
+      </div>
+      <div class="formula-card">
+        <div class="fc-label">Parallel Capacitors</div>
+        <div class="fc-formula">\(C = \sum C_i\)</div>
+      </div>
+      <div class="formula-card">
+        <div class="fc-label">Energy in Capacitor</div>
+        <div class="fc-formula">\(U = \dfrac{Q^2}{2C} = \dfrac{1}{2}CV^2\)</div>
+      </div>
+      <div class="formula-card">
+        <div class="fc-label">Energy Density</div>
+        <div class="fc-formula">\(u = \dfrac{1}{2}\varepsilon_0 E^2\)</div>
+      </div>
+      <div class="formula-card">
+        <div class="fc-label">With Dielectric</div>
+        <div class="fc-formula">\(C' = KC_0\)</div>
+      </div>
+      <div class="formula-card">
+        <div class="fc-label">Partial Dielectric Slab</div>
+        <div class="fc-formula">\(C = \dfrac{\varepsilon_0 A}{d-t+t/K}\)</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- JEE PROBLEMS SECTION -->
+  <div class="section" id="problems">
+    <h3><span class="num">★</span> JEE Advanced Level Problems</h3>
+
+    <div class="problem-box">
+      <div class="problem-header">
+        <span>Problem 8 — Conceptual Trap</span>
+        <span class="prob-tag">JEE ADV 2019 TYPE</span>
+      </div>
+      <div class="problem-body">
+        <div class="q">Two conducting spheres of radii r₁ = 3 cm and r₂ = 12 cm, carrying charges Q₁ = 6 nC and Q₂ = -2 nC, are connected by a conducting wire. Find the final charges on each sphere.</div>
+        <button class="solution-toggle" onclick="this.nextElementSibling.classList.toggle('open'); this.textContent = this.nextElementSibling.classList.contains('open') ? 'Hide Solution' : 'Show Solution'">Show Solution</button>
+        <div class="solution">
+          <p><strong>Key principle:</strong> When connected, both spheres reach the same potential. Charge redistributes.</p>
+          <p>Total charge: \(Q = Q_1 + Q_2 = 6 - 2 = 4\ \text{nC}\)</p>
+          <p>At same potential: \(\dfrac{kq_1'}{r_1} = \dfrac{kq_2'}{r_2}\) → \(\dfrac{q_1'}{q_2'} = \dfrac{r_1}{r_2} = \dfrac{3}{12} = \dfrac{1}{4}\)</p>
+          <p>Also: \(q_1' + q_2' = 4\ \text{nC}\)</p>
+          <p>Solving: \(q_1' = 0.8\ \text{nC}\), \(q_2' = 3.2\ \text{nC}\)</p>
+          <p>Common potential: \(V = kq_1'/r_1 = 9\times10^9 \times 0.8\times10^{-9}/0.03 = 240\ \text{V}\)</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="problem-box">
+      <div class="problem-header">
+        <span>Problem 9 — Work Done Against Field</span>
+        <span class="prob-tag">JEE MAINS TYPE</span>
+      </div>
+      <div class="problem-body">
+        <div class="q">An electric field \(\vec{E} = 5\hat{x} + 3\hat{y}\ \text{kV/m}\) exists in a region. Find the work done in moving a charge \(q = 2\ \mu\text{C}\) from (0,0) to (3,4) m.</div>
+        <button class="solution-toggle" onclick="this.nextElementSibling.classList.toggle('open'); this.textContent = this.nextElementSibling.classList.contains('open') ? 'Hide Solution' : 'Show Solution'">Show Solution</button>
+        <div class="solution">
+          <p>Work done by field: \(W = q(\vec{E}\cdot\vec{d}) = q(E_x\cdot\Delta x + E_y\cdot\Delta y)\)</p>
+          <p>\(W = 2\times10^{-6}(5000\times3 + 3000\times4) = 2\times10^{-6}(15000+12000)\)</p>
+          <p>\(W = 2\times10^{-6}\times27000 = 54\ \text{mJ}\)</p>
+          <p><em>Note:</em> Electrostatic field is conservative — path doesn't matter, only start and end points.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="problem-box">
+      <div class="problem-header">
+        <span>Problem 10 — Charged Ring</span>
+        <span class="prob-tag">JEE ADV DERIVATION</span>
+      </div>
+      <div class="problem-body">
+        <div class="q">A ring of radius R carries total charge Q uniformly. Find the electric field at a point P on the axis at distance x from center. At what x is the field maximum?</div>
+        <button class="solution-toggle" onclick="this.nextElementSibling.classList.toggle('open'); this.textContent = this.nextElementSibling.classList.contains('open') ? 'Hide Solution' : 'Show Solution'">Show Solution</button>
+        <div class="solution">
+          <p><strong>Step 1:</strong> By symmetry, perpendicular components cancel. Only axial component survives.</p>
+          <p><strong>Step 2:</strong> Distance from element to P: \(\ell = \sqrt{R^2+x^2}\). Component along axis: \(\cos\theta = x/\ell\).</p>
+          <p>\[dE_{axial} = \frac{k\,dq}{\ell^2}\cos\theta = \frac{k\,dq}{(R^2+x^2)}\cdot\frac{x}{\sqrt{R^2+x^2}}\]</p>
+          <p>\[\boxed{E = \frac{kQx}{(R^2+x^2)^{3/2}}}\]</p>
+          <p><strong>Maximum:</strong> Set \(dE/dx = 0\):
+          \[\frac{d}{dx}\left[\frac{x}{(R^2+x^2)^{3/2}}\right] = 0 \implies (R^2+x^2)^{3/2} = x\cdot\frac{3}{2}(R^2+x^2)^{1/2}\cdot 2x\]
+          \[R^2+x^2 = 3x^2 \implies \boxed{x = \frac{R}{\sqrt{2}}}\]</p>
+          <p>\(E_{max} = \dfrac{kQ\cdot R/\sqrt{2}}{(3R^2/2)^{3/2}} = \dfrac{kQ}{R^2}\cdot\dfrac{1}{3\sqrt{3}/2\sqrt{2}} = \dfrac{2kQ}{3\sqrt{3}R^2}\)</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="problem-box">
+      <div class="problem-header">
+        <span>Problem 11 — Charged Disc</span>
+        <span class="prob-tag">JEE ADV DERIVATION</span>
+      </div>
+      <div class="problem-body">
+        <div class="q">A disc of radius R has surface charge density σ. Find the electric field at axial point at distance x. Also find the limiting case as R → ∞.</div>
+        <button class="solution-toggle" onclick="this.nextElementSibling.classList.toggle('open'); this.textContent = this.nextElementSibling.classList.contains('open') ? 'Hide Solution' : 'Show Solution'">Show Solution</button>
+        <div class="solution">
+          <p><strong>Step 1:</strong> Treat disc as concentric rings. Ring of radius r, width dr: \(dq = \sigma\cdot 2\pi r\,dr\).</p>
+          <p><strong>Step 2:</strong> Field from this ring at P: \(dE = \dfrac{k\cdot dq\cdot x}{(r^2+x^2)^{3/2}}\)</p>
+          <p>\[E = \int_0^R \frac{kx\cdot\sigma\cdot 2\pi r\,dr}{(r^2+x^2)^{3/2}}\]</p>
+          <p>Let \(u = r^2+x^2\), \(du = 2r\,dr\):
+          \[E = k\sigma\pi x\int_{x^2}^{R^2+x^2}\frac{du}{u^{3/2}} = k\sigma\pi x\cdot\left[-\frac{2}{\sqrt{u}}\right]_{x^2}^{R^2+x^2}\]</p>
+          <p>\[\boxed{E = \frac{\sigma}{2\varepsilon_0}\left(1 - \frac{x}{\sqrt{R^2+x^2}}\right)}\]</p>
+          <p><strong>Limit R → ∞:</strong> \(E \to \dfrac{\sigma}{2\varepsilon_0}\) — infinite plane sheet result ✓</p>
+          <p><strong>Limit x → 0:</strong> \(E \to \dfrac{\sigma}{2\varepsilon_0}\) — field just above disc surface ✓</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="jee-box">
+      <div class="jee-label">🔥 Last-Mile JEE Tips</div>
+      <ul>
+        <li>When charges flow between connected conductors — equate potentials, conserve total charge.</li>
+        <li>Capacitor with battery connected: V = const. Disconnected: Q = const. This determines everything.</li>
+        <li>For non-uniform charge distributions, always use Gauss's law by integrating ρ dV to get Q_enc.</li>
+        <li>Energy density \(u = \frac{1}{2}\varepsilon_0 E^2\) — use this for problems asking about energy stored in field.</li>
+        <li>Force between capacitor plates: \(F = \frac{Q^2}{2\varepsilon_0 A} = \frac{\sigma^2 A}{2\varepsilon_0}\) (use field of ONE plate = σ/2ε₀ acting on other).</li>
+        <li>Dielectric force: dielectric slab is always pulled INTO the capacitor (decreases energy when Q=const).</li>
+        <li>For non-conducting sphere with charge: \(E \propto r\) inside, \(E \propto 1/r^2\) outside.</li>
+        <li>For conducting sphere: \(E = 0\) inside, \(E \propto 1/r^2\) outside — discontinuity at surface.</li>
+      </ul>
+    </div>
+  </div>
+</div>
+</div>
+
+<footer>
+  <div class="container">
+    <p style="font-size:14px;color:var(--muted);font-family:'Source Serif 4',serif;font-style:italic;margin-bottom:8px;">
+      "The laws of electrostatics are the laws of Nature made quantitative."
+    </p>
+    <p>NCERT Physics Class XII · Chapters 1 & 2 · Electrostatics · JEE Master Guide</p>
+    <p style="margin-top:8px;">Constants: k = 9×10⁹ N m² C⁻² · ε₀ = 8.85×10⁻¹² C² N⁻¹ m⁻² · e = 1.6×10⁻¹⁹ C</p>
+  </div>
+</footer>
+
+<script>
+// Smooth scroll offset for sticky nav
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    e.preventDefault();
+    const target = document.querySelector(a.getAttribute('href'));
+    if (target) {
+      const offset = 55;
+      window.scrollTo({ top: target.getBoundingClientRect().top + window.scrollY - offset, behavior: 'smooth' });
+    }
+  });
+});
+</script>
+</body>
+</html>
